@@ -10,6 +10,10 @@
       "destination": "/frontend/Home/index.html"
     },
     {
+      "source": "/assets/:path*",
+      "destination": "/frontend/assets/:path*"
+    },
+    {
       "source": "/menu",
       "destination": "/frontend/Menu/menu.html"
     },
