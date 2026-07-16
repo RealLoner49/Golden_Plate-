@@ -321,8 +321,8 @@ function getSampleOrders() {
       paymentStatus: "pending",
       status: "received",
       items: [
-        { title: "Crab Pepper Plate", price: "N11,500", quantity: 1, image: "../assets/images/crab-seafood.png", alt: "Crab pepper plate" },
-        { title: "Grilled Prawns", price: "N9,800", quantity: 1, image: "../assets/images/grilled-prawns.png", alt: "Grilled prawns" }
+        { title: "Crab Pepper Plate", price: "N11,500", quantity: 1, image: "../assets/images/crab-seafood.jpg", alt: "Crab pepper plate" },
+        { title: "Grilled Prawns", price: "N9,800", quantity: 1, image: "../assets/images/grilled-prawns.jpg", alt: "Grilled prawns" }
       ],
       totals: { subtotal: 21300, service: 500, delivery: 1200, total: 23000 }
     },

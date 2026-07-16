@@ -88,18 +88,18 @@ Author: Bukky658
 License: CC BY-SA 4.0
 Page: https://commons.wikimedia.org/wiki/File:Amala_and_ewedu_with_gbegiri_soup.jpg
 
-amala-ewedu-fresh.png
+amala-ewedu-fresh.jpg
 Source: AI-generated image created for this project with OpenAI image generation
 License: Project asset
 
-suya-plate.png
+suya-plate.jpg
 Source: AI-generated image created for this project with OpenAI image generation
 License: Project asset
 
-nkwobi-plate.png
+nkwobi-plate.jpg
 Source: AI-generated image created for this project with OpenAI image generation
 License: Project asset
 
-dodo-pepper-sauce.png
+dodo-pepper-sauce.jpg
 Source: AI-generated image created for this project with OpenAI image generation
 License: Project asset

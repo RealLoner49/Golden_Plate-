@@ -298,7 +298,7 @@
     "beans-plantain": {
       title: "Beans & Plantain",
       price: "N4,200",
-      image: "../assets/images/dodo-pepper-sauce.png",
+      image: "../assets/images/dodo-pepper-sauce.jpg",
       alt: "Beans and fried plantain"
     },
     "ewa-agoyin": {
@@ -310,13 +310,13 @@
     "moi-moi-plate": {
       title: "Moi Moi Plate",
       price: "N3,500",
-      image: "../assets/images/amala-ewedu-fresh.png",
+      image: "../assets/images/amala-ewedu-fresh.jpg",
       alt: "Moi moi plate"
     },
     "akara-pap": {
       title: "Akara & Pap",
       price: "N3,800",
-      image: "../assets/images/suya-plate.png",
+      image: "../assets/images/suya-plate.jpg",
       alt: "Akara and pap"
     },
     "yam-porridge": {
@@ -346,13 +346,13 @@
     "steamed-chicken": {
       title: "Steamed Chicken",
       price: "N6,200",
-      image: "../assets/images/steamed-chicken.png",
+      image: "../assets/images/steamed-chicken.jpg",
       alt: "Steamed chicken plate"
     },
     "fried-chicken": {
       title: "Fried Chicken",
       price: "N6,500",
-      image: "../assets/images/fried-chicken.png",
+      image: "../assets/images/fried-chicken.jpg",
       alt: "Crispy fried chicken plate"
     },
     "pasta-bowl": {
@@ -364,19 +364,19 @@
     "tomato-basil-pasta": {
       title: "Tomato Basil Pasta",
       price: "N5,800",
-      image: "../assets/images/tomato-basil-pasta.png",
+      image: "../assets/images/tomato-basil-pasta.jpg",
       alt: "Tomato basil pasta bowl"
     },
     "chicken-alfredo-pasta": {
       title: "Chicken Alfredo Pasta",
       price: "N6,700",
-      image: "../assets/images/chicken-alfredo-pasta.png",
+      image: "../assets/images/chicken-alfredo-pasta.jpg",
       alt: "Chicken alfredo pasta bowl"
     },
     "beef-suya": {
       title: "Beef Suya Plate",
       price: "N5,800",
-      image: "../assets/images/suya-plate.png",
+      image: "../assets/images/suya-plate.jpg",
       alt: "Beef suya plate"
     },
     "peppered-fish": {
@@ -388,13 +388,13 @@
     "crab-seafood": {
       title: "Crab Pepper Plate",
       price: "N11,500",
-      image: "../assets/images/crab-seafood.png",
+      image: "../assets/images/crab-seafood.jpg",
       alt: "Crab seafood plate"
     },
     "grilled-prawns": {
       title: "Grilled Prawns",
       price: "N9,800",
-      image: "../assets/images/grilled-prawns.png",
+      image: "../assets/images/grilled-prawns.jpg",
       alt: "Grilled prawns plate"
     },
     "loaded-pizza": {
@@ -418,43 +418,43 @@
     "small-chops-box": {
       title: "Small Chops Box",
       price: "N5,000",
-      image: "../assets/images/dodo-pepper-sauce.png",
+      image: "../assets/images/dodo-pepper-sauce.jpg",
       alt: "Small chops box"
     },
     "chicken-caesar-salad": {
       title: "Chicken Caesar Salad",
       price: "N5,700",
-      image: "../assets/images/chicken-caesar-salad.png",
+      image: "../assets/images/chicken-caesar-salad.jpg",
       alt: "Chicken caesar salad"
     },
     "chocolate-cake": {
       title: "Chocolate Cake",
       price: "N4,500",
-      image: "../assets/images/dessert-chocolate-cake.png",
+      image: "../assets/images/dessert-chocolate-cake.jpg",
       alt: "Chocolate cake"
     },
     "vanilla-milkshake": {
       title: "Vanilla Milkshake",
       price: "N3,800",
-      image: "../assets/images/dessert-vanilla-milkshake.png",
+      image: "../assets/images/dessert-vanilla-milkshake.jpg",
       alt: "Vanilla milkshake"
     },
     "ice-cream-bowl": {
       title: "Ice Cream Bowl",
       price: "N3,200",
-      image: "../assets/images/dessert-ice-cream-bowl.png",
+      image: "../assets/images/dessert-ice-cream-bowl.jpg",
       alt: "Ice cream bowl"
     },
     "strawberry-cream-cake": {
       title: "Strawberry Cream Cake",
       price: "N4,800",
-      image: "../assets/images/dessert-strawberry-cream-cake.png",
+      image: "../assets/images/dessert-strawberry-cream-cake.jpg",
       alt: "Strawberry cream cake"
     },
     "dessert-platter": {
       title: "Dessert Platter",
       price: "N8,500",
-      image: "../assets/images/dessert-hero-platter.png",
+      image: "../assets/images/dessert-hero-platter.jpg",
       alt: "Dessert platter"
     }
   };

@@ -22,7 +22,7 @@ const spotlightMeals = [
     title: "AMALA",
     price: "N6,500",
     description: "Amala with ewedu, gbegiri and assorted beef, plated for that proper weekend feeling.",
-    image: "../assets/images/amala-ewedu-fresh.png",
+    image: "../assets/images/amala-ewedu-fresh.jpg",
     alt: "Amala with ewedu and gbegiri",
     detailUrl: "../Meal/meal.html?meal=amala-ewedu"
   },
@@ -31,7 +31,7 @@ const spotlightMeals = [
     title: "DODO",
     price: "N3,200",
     description: "Sweet golden plantain with spicy pepper sauce, perfect as a side or small chop.",
-    image: "../assets/images/dodo-pepper-sauce.png",
+    image: "../assets/images/dodo-pepper-sauce.jpg",
     alt: "Fried plantain with pepper sauce",
     detailUrl: "../Meal/meal.html?meal=dodo-pepper-sauce"
   }
@@ -104,7 +104,7 @@ const searchableMeals = [
     title: "Beans & Plantain",
     price: "N4,200",
     description: "Soft honey beans with pepper sauce and sweet fried plantain.",
-    image: "../assets/images/dodo-pepper-sauce.png",
+    image: "../assets/images/dodo-pepper-sauce.jpg",
     alt: "Beans and fried plantain",
     keywords: ["beans", "ewa", "plantain", "dodo", "naija", "vegetarian"]
   },
@@ -124,7 +124,7 @@ const searchableMeals = [
     title: "Moi Moi Plate",
     price: "N3,500",
     description: "Steamed bean pudding with egg, pepper notes and a light salad side.",
-    image: "../assets/images/amala-ewedu-fresh.png",
+    image: "../assets/images/amala-ewedu-fresh.jpg",
     alt: "Moi moi plate",
     keywords: ["moi moi", "moin moin", "beans", "egg", "side", "naija"]
   },
@@ -134,7 +134,7 @@ const searchableMeals = [
     title: "Akara & Pap",
     price: "N3,800",
     description: "Crisp bean cakes served with warm pap for a proper morning plate.",
-    image: "../assets/images/suya-plate.png",
+    image: "../assets/images/suya-plate.jpg",
     alt: "Akara and pap",
     keywords: ["akara", "beans", "pap", "breakfast", "naija"]
   },
@@ -144,7 +144,7 @@ const searchableMeals = [
     title: "Amala & Ewedu",
     price: "N6,500",
     description: "Amala with ewedu, gbegiri, rich stew and assorted beef.",
-    image: "../assets/images/amala-ewedu-fresh.png",
+    image: "../assets/images/amala-ewedu-fresh.jpg",
     alt: "Amala with ewedu and gbegiri",
     keywords: ["amala", "ewedu", "gbegiri", "swallow", "native"]
   },
@@ -164,7 +164,7 @@ const searchableMeals = [
     title: "Nkwobi Plate",
     price: "N7,200",
     description: "Spicy sauced meat finished with onions, peppers and local seasoning.",
-    image: "../assets/images/nkwobi-plate.png",
+    image: "../assets/images/nkwobi-plate.jpg",
     alt: "Nkwobi plate",
     keywords: ["nkwobi", "meat", "spicy", "native"]
   },
@@ -174,7 +174,7 @@ const searchableMeals = [
     title: "Dodo & Pepper Sauce",
     price: "N3,200",
     description: "Sweet fried plantain served with hot pepper sauce.",
-    image: "../assets/images/dodo-pepper-sauce.png",
+    image: "../assets/images/dodo-pepper-sauce.jpg",
     alt: "Fried plantain with pepper sauce",
     keywords: ["dodo", "plantain", "pepper", "side"]
   },
@@ -224,7 +224,7 @@ const searchableMeals = [
     title: "Beef Suya Plate",
     price: "N5,800",
     description: "Spiced beef strips with onions, pepper mix and smoky suya seasoning.",
-    image: "../assets/images/suya-plate.png",
+    image: "../assets/images/suya-plate.jpg",
     alt: "Suya style beef plate",
     keywords: ["suya", "beef", "grills", "pepper"]
   },
@@ -284,7 +284,7 @@ const searchableMeals = [
     title: "Small Chops Box",
     price: "N5,000",
     description: "Puff puff, spring rolls, samosa and peppered bites in one party-ready box.",
-    image: "../assets/images/dodo-pepper-sauce.png",
+    image: "../assets/images/dodo-pepper-sauce.jpg",
     alt: "Small chops box",
     keywords: ["small chops", "puff puff", "samosa", "spring roll", "snack", "party"]
   },
@@ -294,7 +294,7 @@ const searchableMeals = [
     title: "Chicken Caesar Salad",
     price: "N5,700",
     description: "Crisp greens with grilled chicken, creamy dressing, croutons and parmesan.",
-    image: "../assets/images/chicken-caesar-salad.png",
+    image: "../assets/images/chicken-caesar-salad.jpg",
     alt: "Chicken caesar salad",
     keywords: ["salad", "chicken", "healthy", "fresh", "foreign"]
   },
@@ -304,7 +304,7 @@ const searchableMeals = [
     title: "Chocolate Cake",
     price: "N4,500",
     description: "Moist chocolate layers with creamy filling and smooth toppings.",
-    image: "../assets/images/dessert-chocolate-cake.png",
+    image: "../assets/images/dessert-chocolate-cake.jpg",
     alt: "Chocolate cake",
     keywords: ["cake", "chocolate", "dessert", "sweet"]
   },
@@ -314,7 +314,7 @@ const searchableMeals = [
     title: "Vanilla Milkshake",
     price: "N3,800",
     description: "Thick, smooth and chilled vanilla shake with creamy sweetness.",
-    image: "../assets/images/dessert-vanilla-milkshake.png",
+    image: "../assets/images/dessert-vanilla-milkshake.jpg",
     alt: "Vanilla milkshake",
     keywords: ["milkshake", "vanilla", "drink", "dessert"]
   },
@@ -324,7 +324,7 @@ const searchableMeals = [
     title: "Ice Cream Bowl",
     price: "N3,200",
     description: "Sweet scoops served cold with syrup, toppings and wafers.",
-    image: "../assets/images/dessert-ice-cream-bowl.png",
+    image: "../assets/images/dessert-ice-cream-bowl.jpg",
     alt: "Ice cream bowl",
     keywords: ["ice cream", "frozen", "dessert", "sweet"]
   },
@@ -334,7 +334,7 @@ const searchableMeals = [
     title: "Strawberry Cream Cake",
     price: "N4,800",
     description: "Soft strawberry cake with cream layers and a bright fruity finish.",
-    image: "../assets/images/dessert-strawberry-cream-cake.png",
+    image: "../assets/images/dessert-strawberry-cream-cake.jpg",
     alt: "Strawberry cream cake",
     keywords: ["strawberry", "cake", "dessert", "sweet", "cream"]
   },
@@ -344,7 +344,7 @@ const searchableMeals = [
     title: "Dessert Platter",
     price: "N8,500",
     description: "A shareable mix of cake, ice cream, toppings and chilled sweet treats.",
-    image: "../assets/images/dessert-hero-platter.png",
+    image: "../assets/images/dessert-hero-platter.jpg",
     alt: "Dessert platter",
     keywords: ["dessert", "platter", "cake", "ice cream", "sweet", "share"]
   }
