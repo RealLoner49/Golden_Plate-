@@ -23,6 +23,18 @@
       "destination": "/Checkout/Checkout.html"
     },
     {
+      "source": "/login",
+      "destination": "/Auth/Login.html"
+    },
+    {
+      "source": "/register",
+      "destination": "/Auth/Register.html"
+    },
+    {
+      "source": "/account",
+      "destination": "/Account/Account.html"
+    },
+    {
       "source": "/admin",
       "destination": "/Admin/Admin.html"
     },

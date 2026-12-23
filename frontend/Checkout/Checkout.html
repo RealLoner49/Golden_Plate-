@@ -48,7 +48,7 @@
     <section class="checkout-hero">
       <p>Almost ready</p>
       <h1>Confirm your order</h1>
-      <span>Add delivery details, choose payment, and send your meal request to the kitchen.</span>
+      <span data-checkout-customer>Add delivery details, choose payment, and send your meal request to the kitchen.</span>
     </section>
 
     <section class="checkout-layout">
@@ -225,7 +225,10 @@
     const DELIVERY_FEE = 1200;
     const ORDER_STORAGE_KEY = "goldenPlateOrders";
     const LAST_ORDER_KEY = "goldenPlateLastOrderId";
+    const CUSTOMER_TOKEN_KEY = "goldenPlateCustomerToken";
+    const CUSTOMER_PROFILE_KEY = "goldenPlateCustomerProfile";
     const API_BASE = window.GoldenPlateApiBase || "http://localhost:4000/api";
+    const customerSummary = document.querySelector("[data-checkout-customer]");
     const STATUS_STEPS = ["received", "confirmed", "preparing", "on_the_way"];
     const STATUS_COPY = {
       received: "We are processing your order. The kitchen has received it and will confirm shortly.",
@@ -251,6 +254,38 @@
       return checkoutForm.elements.payment.value;
     }
 
+    function getCustomerToken() {
+      return localStorage.getItem(CUSTOMER_TOKEN_KEY);
+    }
+
+    function getCheckoutRedirect() {
+      return `../Checkout/Checkout.html${window.location.search}`;
+    }
+
+    function redirectToCustomerLogin() {
+      const redirect = getCheckoutRedirect();
+      sessionStorage.setItem("goldenPlateCheckoutRedirect", redirect);
+      window.location.href = `../Auth/Login.html?redirect=${encodeURIComponent(redirect)}`;
+    }
+
+    function requireCustomerForCheckout() {
+      if (getCustomerToken()) {
+        return true;
+      }
+
+      redirectToCustomerLogin();
+      return false;
+    }
+
+    function applyCheckoutModeFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const requestedMethod = params.get("method");
+
+      if (requestedMethod === "pickup" || requestedMethod === "delivery") {
+        checkoutForm.elements.delivery.value = requestedMethod;
+      }
+    }
+
     function getOrderTotals() {
       const items = window.GoldenPlateCart.getItems();
       const subtotal = items.reduce((sum, item) => sum + parsePrice(item.price) * item.quantity, 0);
@@ -274,13 +309,22 @@
     }
 
     async function apiRequest(path, options = {}) {
+      const customerToken = getCustomerToken();
       const response = await fetch(`${API_BASE}${path}`, {
         headers: {
           "Content-Type": "application/json",
+          ...(customerToken ? { Authorization: `Bearer ${customerToken}` } : {}),
           ...options.headers
         },
         ...options
       });
+
+      if (response.status === 401 && options.requireCustomer !== false) {
+        localStorage.removeItem(CUSTOMER_TOKEN_KEY);
+        localStorage.removeItem(CUSTOMER_PROFILE_KEY);
+        redirectToCustomerLogin();
+        throw new Error("Customer login required");
+      }
 
       if (!response.ok) {
         throw new Error(`API request failed: ${response.status}`);
@@ -290,21 +334,38 @@
     }
 
     async function saveSubmittedOrder(order) {
-      let savedOrder = order;
-      try {
-        savedOrder = await apiRequest("/orders", {
-          method: "POST",
-          body: JSON.stringify(order)
-        });
-      } catch (error) {
-        savedOrder = order;
-      }
+      const savedOrder = await apiRequest("/orders", {
+        method: "POST",
+        body: JSON.stringify(order)
+      });
 
       const orders = getSavedOrders();
       const nextOrders = [savedOrder, ...orders.filter((item) => item.id !== savedOrder.id)];
       saveOrdersLocally(nextOrders);
       localStorage.setItem(LAST_ORDER_KEY, savedOrder.id);
       return savedOrder;
+    }
+
+    function prefillCheckoutProfile(user) {
+      if (!user) return;
+      checkoutForm.elements.name.value = checkoutForm.elements.name.value || user.name || "";
+      checkoutForm.elements.phone.value = checkoutForm.elements.phone.value || user.phone || "";
+      checkoutForm.elements.email.value = checkoutForm.elements.email.value || user.email || "";
+      addressField.value = addressField.value || user.address || "";
+      customerSummary.textContent = `${user.name}, your cart is ready. Confirm your details and send this order to the kitchen.`;
+    }
+
+    async function loadCustomerProfile() {
+      try {
+        const cachedProfile = JSON.parse(localStorage.getItem(CUSTOMER_PROFILE_KEY) || "null");
+        prefillCheckoutProfile(cachedProfile);
+      } catch (error) {
+        localStorage.removeItem(CUSTOMER_PROFILE_KEY);
+      }
+
+      const { user } = await apiRequest("/auth/customer/me");
+      localStorage.setItem(CUSTOMER_PROFILE_KEY, JSON.stringify(user));
+      prefillCheckoutProfile(user);
     }
 
     function getLastOrder() {
@@ -318,7 +379,7 @@
       if (!lastOrderId) return null;
 
       try {
-        const order = await apiRequest(`/orders/${lastOrderId}`);
+        const order = await apiRequest(`/orders/${lastOrderId}`, { requireCustomer: false });
         const orders = getSavedOrders();
         saveOrdersLocally([order, ...orders.filter((item) => item.id !== order.id)]);
         return order;
@@ -529,12 +590,16 @@
           ]
         },
         async callback() {
-          const savedOrder = await saveSubmittedOrder({
-            ...order,
-            status: "confirmed",
-            paymentStatus: "paid"
-          });
-          completeOrder(savedOrder, "Payment received through Paystack. Your meal request is now with the kitchen.");
+          try {
+            const savedOrder = await saveSubmittedOrder({
+              ...order,
+              status: "confirmed",
+              paymentStatus: "paid"
+            });
+            completeOrder(savedOrder, "Payment received through Paystack. Your meal request is now with the kitchen.");
+          } catch (error) {
+            alert("Payment worked, but we could not save the order to MongoDB. Please contact support with your payment reference.");
+          }
         },
         onClose() {
           alert("Paystack payment was closed. Your basket is still saved.");
@@ -578,22 +643,36 @@
       }
 
       if (paymentMethod === "transfer") {
-        const savedOrder = await saveSubmittedOrder(order);
-        completeOrder(
-          savedOrder,
-          `Order received. Transfer ${formatPrice(totals.total)} to ${BANK_DETAILS.accountName} - ${BANK_DETAILS.accountNumber} (${BANK_DETAILS.bankName}).`,
-          true,
-          true
-        );
+        try {
+          const savedOrder = await saveSubmittedOrder(order);
+          completeOrder(
+            savedOrder,
+            `Order received. Transfer ${formatPrice(totals.total)} to ${BANK_DETAILS.accountName} - ${BANK_DETAILS.accountNumber} (${BANK_DETAILS.bankName}).`,
+            true,
+            true
+          );
+        } catch (error) {
+          alert("We could not save this order to MongoDB. Please check that the backend is running and try again.");
+        }
         return;
       }
 
-      const savedOrder = await saveSubmittedOrder(order);
-      completeOrder(savedOrder, deliveryMethod === "pickup"
-        ? "Pickup order received. We will call you when your meal is ready at the counter."
-        : "Delivery order received. Please keep your phone available for rider confirmation.");
+      try {
+        const savedOrder = await saveSubmittedOrder(order);
+        completeOrder(savedOrder, deliveryMethod === "pickup"
+          ? "Pickup order received. We will call you when your meal is ready at the counter."
+          : "Delivery order received. Please keep your phone available for rider confirmation.");
+      } catch (error) {
+        alert("We could not save this order to MongoDB. Please check that the backend is running and try again.");
+      }
     });
 
+    if (!requireCustomerForCheckout()) {
+      throw new Error("Customer login required");
+    }
+
+    applyCheckoutModeFromUrl();
+    loadCustomerProfile();
     renderChoicePanels();
     renderCheckout();
     refreshLastOrderFeedback(true);

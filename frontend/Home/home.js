@@ -41,5 +41,4 @@ if (reducedMotion) {
   });
 
   revealBlocks.forEach((block) => revealObserver.observe(block));
-
 }

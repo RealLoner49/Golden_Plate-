@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Golden Plate | My Orders</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Kalam:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../Checkout/Checkout.css">
+  <link rel="stylesheet" href="Account.css">
+</head>
+<body>
+  <main class="checkout-page account-page">
+    <header class="navbar">
+      <a class="brand" href="../Home/index.html"><span>The</span> Golden Plate</a>
+      <nav class="nav-links">
+        <a href="../Home/index.html">Home</a>
+        <a href="../Menu/menu.html">Menu</a>
+        <a href="../Cart/cart.html">Cart</a>
+        <a href="../Checkout/Checkout.html">Checkout</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="account-logout" type="button" data-logout>Logout</button>
+      </div>
+    </header>
+
+    <section class="checkout-hero">
+      <p>My account</p>
+      <h1>Order history</h1>
+      <span data-account-summary>Loading your account...</span>
+    </section>
+
+    <section class="account-orders" data-account-orders></section>
+  </main>
+
+  <script src="../api-config.js"></script>
+  <script src="Account.js"></script>
+</body>
+</html>

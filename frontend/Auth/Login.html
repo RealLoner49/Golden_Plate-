@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Golden Plate | Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Kalam:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+  <main class="auth-page">
+    <div class="auth-grain" aria-hidden="true"></div>
+    <section class="auth-copy">
+      <nav class="auth-topbar" aria-label="Account navigation">
+        <a class="brand" href="../Home/index.html"><span>The</span> Golden Plate</a>
+        <a class="menu-link" href="../Menu/menu.html">Back to menu</a>
+      </nav>
+
+      <div class="auth-hero-copy">
+        <p class="auth-kicker">Account access</p>
+        <h1>Your food is waiting in the kitchen queue.</h1>
+        <p>Customers can continue checkout here. Staff can use the same form to open the admin dashboard.</p>
+      </div>
+
+      <div class="auth-food-stage" aria-label="Featured meals">
+        <img class="food-card food-card-main" src="../assets/images/hero-jollof-premium.jpg" alt="Party jollof rice with grilled chicken">
+        <img class="food-card food-card-side" src="../assets/images/grilled-chicken.jpg" alt="Grilled chicken plate">
+        <div class="order-note">
+          <span>Cart saved</span>
+          <strong>Ready for checkout</strong>
+        </div>
+      </div>
+
+      <div class="auth-perks" aria-label="Account benefits">
+        <span>Fast re-order</span>
+        <span>Saved details</span>
+        <span>Order tracking</span>
+      </div>
+    </section>
+
+    <section class="auth-panel-wrap">
+      <div class="auth-panel">
+        <p class="panel-kicker">Secure access</p>
+        <h2>Login</h2>
+        <p>Use your customer account or admin email and password.</p>
+
+        <form class="auth-form" data-auth-form="login">
+          <label>
+            <span>Email address</span>
+            <input type="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+          </label>
+          <label>
+            <span>Password</span>
+            <input type="password" name="password" autocomplete="current-password" placeholder="Your password" required>
+          </label>
+          <button type="submit">Login & Continue</button>
+        </form>
+
+        <p class="auth-switch">No account yet? <a href="Register.html" data-register-link>Create one</a></p>
+        <p class="auth-message" data-auth-message hidden></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="../api-config.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>

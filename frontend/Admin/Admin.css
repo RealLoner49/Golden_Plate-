@@ -155,6 +155,30 @@ a {
     linear-gradient(135deg, #242936 0%, #111318 44%, #070809 72%, #2f2818 100%);
 }
 
+.login-page::before,
+.login-page::after {
+  content: "";
+  position: absolute;
+  inset: -18%;
+  pointer-events: none;
+}
+
+.login-page::before {
+  background:
+    repeating-linear-gradient(112deg, transparent 0 92px, rgba(228, 181, 73, 0.08) 92px 94px, transparent 94px 162px),
+    repeating-linear-gradient(24deg, transparent 0 118px, rgba(255, 255, 255, 0.035) 118px 120px, transparent 120px 210px);
+  animation: lightSweep 24s linear infinite;
+  opacity: 0.75;
+}
+
+.login-page::after {
+  background:
+    radial-gradient(ellipse at 48% 92%, rgba(228, 181, 73, 0.16), transparent 34%),
+    linear-gradient(90deg, transparent 0 18%, rgba(228, 181, 73, 0.08) 46%, transparent 78%);
+  animation: warmPulse 8s ease-in-out infinite;
+  mix-blend-mode: screen;
+}
+
 .login-sky,
 .login-sky * {
   position: absolute;
@@ -166,6 +190,30 @@ a {
   overflow: hidden;
 }
 
+.login-sky::before,
+.login-sky::after {
+  content: "";
+  position: absolute;
+  left: 12%;
+  bottom: 10%;
+  width: 76%;
+  height: 36%;
+  border-radius: 50%;
+  border-top: 2px solid rgba(255, 222, 138, 0.14);
+  transform: skewX(-18deg);
+  filter: blur(0.4px);
+  animation: steamRise 11s ease-in-out infinite;
+}
+
+.login-sky::after {
+  left: 24%;
+  bottom: 4%;
+  width: 58%;
+  height: 44%;
+  border-top-color: rgba(255, 255, 255, 0.09);
+  animation-delay: -5s;
+}
+
 .cloud {
   height: 90px;
   border-radius: 999px;
@@ -175,12 +223,14 @@ a {
     138px 8px 0 rgba(255, 255, 255, 0.055),
     220px -4px 0 rgba(200, 149, 45, 0.075);
   filter: blur(0.5px);
+  animation: cloudDrift 18s ease-in-out infinite;
 }
 
 .cloud-one {
   top: -22px;
   left: -84px;
   width: 240px;
+  animation-duration: 20s;
 }
 
 .cloud-two {
@@ -188,6 +238,8 @@ a {
   right: -116px;
   width: 320px;
   opacity: 0.62;
+  animation-duration: 24s;
+  animation-direction: reverse;
 }
 
 .cloud-three {
@@ -196,6 +248,7 @@ a {
   width: 160px;
   height: 72px;
   opacity: 0.58;
+  animation-duration: 16s;
 }
 
 .mountain {
@@ -210,6 +263,7 @@ a {
   bottom: 150px;
   background: #27241d;
   opacity: 0.54;
+  animation: mountainGlow 9s ease-in-out infinite;
 }
 
 .mountain-mid {
@@ -388,12 +442,23 @@ a {
   font-weight: 800;
 }
 
-.login-options a:hover,
-.register-line a:hover {
+.forgot-password {
+  padding: 0;
+  border: 0;
+  color: rgba(255, 255, 255, 0.78);
+  background: transparent;
+  box-shadow: none;
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.forgot-password:hover,
+.admin-access-note a:hover {
   color: var(--gold-soft);
 }
 
-.login-card button {
+.login-card > button {
   min-height: 32px;
   margin-top: 28px;
   border: 0;
@@ -406,7 +471,7 @@ a {
   font-weight: 900;
 }
 
-.login-card button:hover {
+.login-card > button:hover {
   color: var(--ink);
   background: linear-gradient(180deg, #ffe27a, #e4b549);
   box-shadow:
@@ -414,18 +479,19 @@ a {
     0 18px 38px rgba(200, 149, 45, 0.38);
 }
 
-.register-line {
+.admin-access-note {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  justify-content: center;
   margin: -2px 0 0;
   color: rgba(255, 255, 255, 0.64);
-  font-size: 15px;
+  font-size: 12px;
   font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
 }
 
-.register-line a {
+.admin-access-note a {
   color: var(--gold-soft);
   font-weight: 900;
 }
@@ -436,6 +502,83 @@ a {
   font-size: 13px;
   font-weight: 800;
   text-align: center;
+}
+
+.login-help {
+  margin: -6px 0 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(228, 181, 73, 0.25);
+  border-radius: 8px;
+  color: rgba(255, 255, 255, 0.78);
+  background: rgba(228, 181, 73, 0.1);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.login-help strong {
+  color: var(--gold-soft);
+}
+
+@keyframes lightSweep {
+  0% {
+    transform: translate3d(-3%, -2%, 0);
+  }
+
+  100% {
+    transform: translate3d(3%, 2%, 0);
+  }
+}
+
+@keyframes warmPulse {
+  0%,
+  100% {
+    opacity: 0.48;
+  }
+
+  50% {
+    opacity: 0.88;
+  }
+}
+
+@keyframes steamRise {
+  0% {
+    opacity: 0;
+    transform: translateY(34px) skewX(-18deg) scaleX(0.9);
+  }
+
+  35%,
+  70% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-54px) skewX(-18deg) scaleX(1.08);
+  }
+}
+
+@keyframes cloudDrift {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  50% {
+    transform: translateX(34px);
+  }
+}
+
+@keyframes mountainGlow {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+
+  50% {
+    filter: brightness(1.22);
+  }
 }
 
 .admin-workspace {
@@ -560,6 +703,8 @@ a {
 
 .orders-list {
   display: grid;
+  align-content: start;
+  grid-auto-rows: max-content;
   gap: 10px;
   max-height: calc(100vh - 280px);
   min-height: 440px;
@@ -569,8 +714,13 @@ a {
 
 .order-row {
   display: grid;
-  gap: 10px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "content action";
+  align-items: start;
+  gap: 12px;
   width: 100%;
+  min-height: 0;
   padding: 14px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 8px;
@@ -580,6 +730,7 @@ a {
 }
 
 .order-pick {
+  grid-area: content;
   display: grid;
   gap: 10px;
   width: 100%;
@@ -602,9 +753,19 @@ a {
 }
 
 .delete-order {
-  width: fit-content;
-  padding: 0 12px;
+  grid-area: action;
+  align-self: start;
   justify-self: end;
+  width: auto;
+  min-width: 76px;
+  max-width: 120px;
+  padding: 0 14px;
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform 0.22s ease,
+    background 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease;
 }
 
 .delete-order:hover,
@@ -612,6 +773,10 @@ a {
   color: #fff;
   background: #b42323;
   border-color: #e95656;
+}
+
+.delete-order:hover {
+  transform: translate3d(0, -2px, 0);
 }
 
 .order-row.is-active,
@@ -878,13 +1043,13 @@ a {
   }
 
   .login-options,
-  .register-line {
+  .admin-access-note {
     align-items: flex-start;
     flex-direction: column;
     gap: 10px;
   }
 
-  .login-card button {
+  .login-card > button {
     margin-top: 10px;
   }
 

@@ -1,7 +1,12 @@
 dist/
 node_modules/
 .vercel/
-.env
-backend/.env
+**/.env
+**/.env.*
+!**/.env.example
+*.pem
+*.key
+**/credentials.*
+**/secrets.*
 backend/node_modules/
 .push-tmp/

@@ -1,0 +1,74 @@
+.account-logout {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  color: #111;
+  background: var(--gold);
+  font-weight: 900;
+}
+
+.account-orders {
+  display: grid;
+  gap: 14px;
+  width: min(1120px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.account-order {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 18px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(17, 21, 29, 0.92);
+}
+
+.account-order h2,
+.account-order p {
+  margin: 0;
+}
+
+.account-order h2 {
+  font-size: 1.15rem;
+}
+
+.account-order p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.account-order strong {
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+.account-empty {
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(17, 21, 29, 0.92);
+  text-align: center;
+}
+
+.account-empty a {
+  display: inline-grid;
+  min-height: 46px;
+  margin-top: 14px;
+  padding: 0 22px;
+  place-items: center;
+  border-radius: 999px;
+  color: #111;
+  background: var(--gold);
+  font-weight: 900;
+}
+
+@media (max-width: 620px) {
+  .account-orders {
+    width: min(100% - 28px, 1120px);
+  }
+
+  .account-order {
+    grid-template-columns: 1fr;
+  }
+}

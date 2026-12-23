@@ -1,6 +1,7 @@
 const express = require("express");
 const Order = require("../models/Order");
-const { requireAdmin } = require("../middleware/auth");
+const User = require("../models/User");
+const { requireAdmin, requireCustomer } = require("../middleware/auth");
 
 const router = express.Router();
 const STATUSES = ["received", "confirmed", "preparing", "on_the_way", "completed"];
@@ -8,6 +9,7 @@ const STATUSES = ["received", "confirmed", "preparing", "on_the_way", "completed
 function normalizeOrder(order) {
   return {
     id: order.id,
+    customerId: order.customerId,
     createdAt: order.createdAt,
     updatedAt: order.updatedAt,
     customer: order.customer,
@@ -24,6 +26,15 @@ function normalizeOrder(order) {
 router.get("/", requireAdmin, async (req, res, next) => {
   try {
     const orders = await Order.find().sort({ createdAt: -1 }).lean();
+    res.json(orders.map(normalizeOrder));
+  } catch (error) {
+    next(error);
+  }
+});
+
+router.get("/mine", requireCustomer, async (req, res, next) => {
+  try {
+    const orders = await Order.find({ customerId: req.customer.id }).sort({ createdAt: -1 }).lean();
     res.json(orders.map(normalizeOrder));
   } catch (error) {
     next(error);
@@ -63,9 +74,23 @@ router.get("/:id", requireAdmin, async (req, res, next) => {
   }
 });
 
-router.post("/", async (req, res, next) => {
+router.post("/", requireCustomer, async (req, res, next) => {
   try {
-    const order = await Order.create(req.body);
+    const user = await User.findById(req.customer.id).lean();
+    if (!user) {
+      return res.status(401).json({ message: "Customer login required" });
+    }
+
+    const order = await Order.create({
+      ...req.body,
+      customerId: user._id,
+      customer: {
+        name: req.body.customer?.name || user.name,
+        phone: req.body.customer?.phone || user.phone,
+        email: req.body.customer?.email || user.email,
+        address: req.body.customer?.address || user.address || ""
+      }
+    });
     res.status(201).json(normalizeOrder(order.toObject()));
   } catch (error) {
     next(error);

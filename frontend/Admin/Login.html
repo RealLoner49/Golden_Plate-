@@ -24,10 +24,10 @@
     </div>
     <form class="login-card" data-admin-login>
       <a class="login-brand" href="../Home/index.html"><span>The</span> Golden Plate</a>
-      <h1>LOGIN</h1>
+      <h1>ADMIN LOGIN</h1>
       <label class="login-field">
-        <span>Username</span>
-        <input type="text" name="username" autocomplete="username" required>
+        <span>Admin email or username</span>
+        <input type="text" name="identifier" autocomplete="username" required>
         <span class="field-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" focusable="false">
             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
@@ -50,11 +50,12 @@
           <input type="checkbox" name="remember">
           <span>Remember Me</span>
         </label>
-        <a href="../Home/index.html">Forgot Password?</a>
+        <button class="forgot-password" type="button" data-password-help>Forgot Password?</button>
       </div>
       <button type="submit">Login</button>
-      <p class="register-line">Don't have an Account? <a href="../Home/index.html">Register</a></p>
-      <p class="login-error" data-login-error hidden>Invalid admin credentials.</p>
+      <p class="admin-access-note">Staff access only. Customer accounts cannot open this dashboard.</p>
+      <p class="login-help" data-password-help-text hidden>Set admin access in <strong>backend/.env</strong> with <strong>ADMIN_EMAIL</strong> and <strong>ADMIN_PASSWORD</strong>, then restart the backend.</p>
+      <p class="login-error" data-login-error hidden>Invalid admin credentials. Check the admin email or username and password.</p>
     </form>
   </main>
 

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Golden Plate | Create Account</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Kalam:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+  <main class="auth-page">
+    <div class="auth-grain" aria-hidden="true"></div>
+    <section class="auth-copy">
+      <nav class="auth-topbar" aria-label="Account navigation">
+        <a class="brand" href="../Home/index.html"><span>The</span> Golden Plate</a>
+        <a class="menu-link" href="../Menu/menu.html">Back to menu</a>
+      </nav>
+
+      <div class="auth-hero-copy">
+        <p class="auth-kicker">First order setup</p>
+        <h1>Create an account for smoother orders.</h1>
+        <p>Save your contact details once, then checkout faster every time you come back for rice, grills, pasta, or dessert.</p>
+      </div>
+
+      <div class="auth-food-stage" aria-label="Featured meals">
+        <img class="food-card food-card-main" src="../assets/images/jollof-rice.jpg" alt="Jollof rice meal">
+        <img class="food-card food-card-side" src="../assets/images/dessert-hero-platter.jpg" alt="Dessert platter">
+        <div class="order-note">
+          <span>MongoDB ready</span>
+          <strong>Users + orders</strong>
+        </div>
+      </div>
+
+      <div class="auth-perks" aria-label="Account benefits">
+        <span>Checkout faster</span>
+        <span>Track orders</span>
+        <span>Pickup ready</span>
+      </div>
+    </section>
+
+    <section class="auth-panel-wrap">
+      <div class="auth-panel">
+        <p class="panel-kicker">New customer</p>
+        <h2>Register</h2>
+        <p>Your password must be at least 6 characters.</p>
+
+        <form class="auth-form" data-auth-form="register">
+          <label>
+            <span>Full name</span>
+            <input type="text" name="name" autocomplete="name" placeholder="Your Name " required>
+          </label>
+          <label>
+            <span>Phone number</span>
+            <input type="tel" name="phone" autocomplete="tel" placeholder="Phone Number" required>
+          </label>
+          <label>
+            <span>Email address</span>
+            <input type="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+          </label>
+          <label>
+            <span>Password</span>
+            <input type="password" name="password" autocomplete="new-password" minlength="6" placeholder="At least 6 characters" required>
+          </label>
+          <label>
+            <span>Default address</span>
+            <textarea name="address" rows="3" placeholder="Optional delivery address"></textarea>
+          </label>
+          <button type="submit">Create Account</button>
+        </form>
+
+        <p class="auth-switch">Already have an account? <a href="Login.html" data-login-link>Login</a></p>
+        <p class="auth-message" data-auth-message hidden></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="../api-config.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>
+
+@Real_loner790

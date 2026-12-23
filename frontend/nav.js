@@ -1,6 +1,8 @@
 (function () {
   const CART_STORAGE_KEY = "goldenPlateCartCount";
   const CART_ITEMS_KEY = "goldenPlateCartItems";
+  const CUSTOMER_TOKEN_KEY = "goldenPlateCustomerToken";
+  const CUSTOMER_PROFILE_KEY = "goldenPlateCustomerProfile";
 
   if (!document.querySelector(".whatsapp-help")) {
     const whatsappHelp = document.createElement("a");
@@ -15,10 +17,10 @@
 
     const whatsappStyle = document.createElement("style");
     whatsappStyle.textContent = `
-      .whatsapp-help { position: fixed; right: 26px; bottom: 26px; z-index: 80; display: inline-flex; align-items: center; gap: 11px; min-height: 62px; padding: 0 24px; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; color: #fff; background: #25d366; box-shadow: 0 16px 34px rgba(0,0,0,.28); font: 900 16px Inter, sans-serif; transition: transform .2s ease; }
+      .whatsapp-help { position: fixed; right: 26px; bottom: 26px; z-index: 130; display: inline-flex; align-items: center; gap: 11px; min-height: 62px; padding: 0 24px; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; color: #fff; background: #25d366; box-shadow: 0 16px 34px rgba(0,0,0,.28); font: 900 16px Inter, sans-serif; transition: transform .2s ease; }
       .whatsapp-help:hover { transform: translateY(-4px); }
       .whatsapp-help span { display: grid; width: 26px; height: 26px; place-items: center; border: 2px solid currentColor; border-radius: 50%; font-size: 18px; line-height: 1; }
-      @media (max-width: 640px) { .whatsapp-help { right: 14px; bottom: 14px; width: 50px; height: 50px; min-height: 50px; justify-content: center; padding: 0; } body.has-social-rail .whatsapp-help { bottom: 94px; } .whatsapp-help strong { display: none; } }
+      @media (max-width: 640px) { .whatsapp-help { right: 14px; bottom: 14px; width: calc(50vw - 21px); min-width: 0; height: 50px; min-height: 50px; justify-content: center; gap: 8px; padding: 0 10px; box-sizing: border-box; font-size: 11px; } .whatsapp-help span { width: 24px; height: 24px; flex: 0 0 24px; font-size: 14px; } .whatsapp-help strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } body.has-social-rail .whatsapp-help { bottom: 94px; } }
     `;
     document.head.append(whatsappStyle);
   }
@@ -244,6 +246,14 @@
   }
 
   const cartCounters = document.querySelectorAll("[data-cart-count], .cart-button span");
+
+  // Load chat widget on all pages
+  if (!document.getElementById("golden-assistant-loader")) {
+    const chatScript = document.createElement("script");
+    chatScript.id = "golden-assistant-loader";
+    chatScript.src = new URL("chat-widget.js", document.currentScript.src).href;
+    document.head.appendChild(chatScript);
+  }
 
   if (window.location.pathname.includes("/Category/")) {
     document.addEventListener("click", (event) => {
@@ -477,6 +487,38 @@
     return "../Cart/cart.html";
   }
 
+  function getAccountUrl() {
+    const path = window.location.pathname;
+
+    if (path.includes("/Account/")) {
+      return "Account.html";
+    }
+
+    if (path.includes("/Category/")) {
+      return "../../Account/Account.html";
+    }
+
+    return "../Account/Account.html";
+  }
+
+  function getLoginUrl() {
+    const path = window.location.pathname;
+
+    if (path.includes("/Auth/")) {
+      return "Login.html";
+    }
+
+    if (path.includes("/Category/")) {
+      return "../../Auth/Login.html";
+    }
+
+    return "../Auth/Login.html";
+  }
+
+  function getLoginUrlWithRedirect() {
+    return `${getLoginUrl()}?redirect=${encodeURIComponent(window.location.href)}`;
+  }
+
   function getMenuUrl(searchTerm = "") {
     const path = window.location.pathname;
     const query = searchTerm.trim()
@@ -527,6 +569,164 @@
     cartCounters.forEach((counter) => {
       counter.textContent = String(count);
     });
+  }
+
+  function getCustomerProfile() {
+    try {
+      return JSON.parse(localStorage.getItem(CUSTOMER_PROFILE_KEY) || "null");
+    } catch (error) {
+      localStorage.removeItem(CUSTOMER_PROFILE_KEY);
+      return null;
+    }
+  }
+
+  function setupCustomerAccountMenu() {
+    document.querySelectorAll(".nav-actions").forEach((navActions) => {
+      if (navActions.querySelector("[data-customer-account-menu]")) {
+        return;
+      }
+
+      const wrapper = document.createElement("div");
+      wrapper.className = "customer-account-menu";
+      wrapper.setAttribute("data-customer-account-menu", "");
+      wrapper.hidden = true;
+      wrapper.innerHTML = `
+        <button class="customer-account-button" type="button" aria-label="Open account menu" aria-expanded="false" data-account-toggle>
+          <span data-account-initial>?</span>
+        </button>
+        <div class="customer-account-dropdown" data-account-dropdown hidden>
+          <div>
+            <span>Signed in</span>
+            <strong data-account-name>Customer</strong>
+            <small data-account-email></small>
+          </div>
+          <a href="${getAccountUrl()}">My orders</a>
+          <button type="button" data-account-logout>Logout</button>
+        </div>
+      `;
+
+      const cartButton = navActions.querySelector(".cart-button");
+      const loginLink = document.createElement("a");
+      loginLink.className = "customer-login-link";
+      loginLink.href = getLoginUrlWithRedirect();
+      loginLink.setAttribute("data-customer-login-link", "");
+      loginLink.textContent = "Login";
+
+      if (cartButton) {
+        cartButton.insertAdjacentElement("afterend", loginLink);
+        cartButton.insertAdjacentElement("afterend", wrapper);
+      } else {
+        navActions.appendChild(loginLink);
+        navActions.appendChild(wrapper);
+      }
+    });
+
+    document.querySelectorAll(".mobile-nav-panel").forEach((panel) => {
+      if (panel.querySelector("[data-mobile-account-menu]")) {
+        return;
+      }
+
+      const mobileAccount = document.createElement("section");
+      mobileAccount.className = "customer-mobile-account";
+      mobileAccount.setAttribute("data-mobile-account-menu", "");
+      mobileAccount.hidden = true;
+      mobileAccount.innerHTML = `
+        <div>
+          <span>Signed in</span>
+          <strong data-account-name>Customer</strong>
+          <small data-account-email></small>
+        </div>
+        <a href="${getAccountUrl()}">My orders</a>
+        <button type="button" data-account-logout>Logout</button>
+      `;
+      panel.appendChild(mobileAccount);
+    });
+
+    document.querySelectorAll(".mobile-nav-panel").forEach((panel) => {
+      if (panel.querySelector("[data-mobile-login-link]")) {
+        return;
+      }
+
+      const mobileLogin = document.createElement("a");
+      mobileLogin.className = "customer-mobile-login";
+      mobileLogin.href = getLoginUrlWithRedirect();
+      mobileLogin.setAttribute("data-mobile-login-link", "");
+      mobileLogin.textContent = "Login";
+      panel.appendChild(mobileLogin);
+    });
+
+    function renderAccountMenus() {
+      const token = localStorage.getItem(CUSTOMER_TOKEN_KEY);
+      const profile = getCustomerProfile();
+
+      document.querySelectorAll("[data-customer-account-menu]").forEach((menu) => {
+        const name = profile?.name || "Customer";
+        const email = profile?.email || "Logged in for checkout";
+        menu.hidden = !token;
+        menu.querySelector("[data-account-initial]").textContent = name.trim().charAt(0).toUpperCase() || "C";
+        menu.querySelector("[data-account-name]").textContent = name;
+        menu.querySelector("[data-account-email]").textContent = email;
+      });
+
+      document.querySelectorAll("[data-mobile-account-menu]").forEach((menu) => {
+        const name = profile?.name || "Customer";
+        const email = profile?.email || "Logged in for checkout";
+        menu.hidden = !token;
+        menu.querySelector("[data-account-name]").textContent = name;
+        menu.querySelector("[data-account-email]").textContent = email;
+      });
+
+      document.querySelectorAll("[data-customer-login-link], [data-mobile-login-link]").forEach((link) => {
+        link.hidden = Boolean(token);
+      });
+    }
+
+    document.querySelectorAll("[data-account-toggle]").forEach((button) => {
+      button.addEventListener("click", (event) => {
+        event.stopPropagation();
+        const menu = button.closest("[data-customer-account-menu]");
+        const dropdown = menu.querySelector("[data-account-dropdown]");
+        const willOpen = dropdown.hidden;
+
+        document.querySelectorAll("[data-account-dropdown]").forEach((item) => {
+          item.hidden = true;
+        });
+        document.querySelectorAll("[data-account-toggle]").forEach((item) => {
+          item.setAttribute("aria-expanded", "false");
+        });
+
+        dropdown.hidden = !willOpen;
+        button.setAttribute("aria-expanded", String(willOpen));
+      });
+    });
+
+    document.querySelectorAll("[data-account-logout]").forEach((button) => {
+      button.addEventListener("click", () => {
+        localStorage.removeItem(CUSTOMER_TOKEN_KEY);
+        localStorage.removeItem(CUSTOMER_PROFILE_KEY);
+        document.querySelectorAll("[data-account-dropdown]").forEach((item) => {
+          item.hidden = true;
+        });
+        renderAccountMenus();
+      });
+    });
+
+    document.addEventListener("click", () => {
+      document.querySelectorAll("[data-account-dropdown]").forEach((item) => {
+        item.hidden = true;
+      });
+      document.querySelectorAll("[data-account-toggle]").forEach((item) => {
+        item.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    window.addEventListener("storage", (event) => {
+      if ([CUSTOMER_TOKEN_KEY, CUSTOMER_PROFILE_KEY].includes(event.key)) {
+        renderAccountMenus();
+      }
+    });
+
+    renderAccountMenus();
   }
 
   function setCartCount(count) {
@@ -613,6 +813,7 @@
   };
 
   renderCartCount(getCartCount());
+  setupCustomerAccountMenu();
 
   document.querySelectorAll(".cart-button").forEach((button) => {
     button.addEventListener("click", () => {
@@ -928,6 +1129,7 @@
 
       .icon-button,
       .cart-button,
+      .customer-account-button,
       .menu-button,
       .strip-arrow,
       .side-rail a,
@@ -937,6 +1139,260 @@
         background: #181a1e !important;
         color: var(--gold-soft) !important;
         box-shadow: none !important;
+      }
+
+      .customer-account-menu {
+        position: relative;
+        display: inline-grid;
+      }
+
+      .customer-login-link {
+        display: inline-grid;
+        min-height: 46px;
+        padding: 0 18px;
+        place-items: center;
+        border: 1px solid rgba(200, 149, 45, 0.34);
+        border-radius: 999px;
+        color: #111;
+        background: linear-gradient(180deg, #e6b94d, var(--gold, #c8952d));
+        font: 900 13px Inter, sans-serif;
+        box-shadow: none;
+        transition: transform 0.22s ease, background 0.22s ease;
+      }
+
+      .customer-login-link[hidden] {
+        display: none !important;
+      }
+
+      .customer-login-link:hover {
+        transform: translate3d(0, -2px, 0);
+        background: linear-gradient(180deg, #ffe07a, #d39d2e);
+      }
+
+      .customer-account-menu[hidden] {
+        display: none !important;
+      }
+
+      .customer-account-button {
+        display: grid;
+        width: 46px;
+        height: 46px;
+        place-items: center;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        font: 900 15px Inter, sans-serif;
+      }
+
+      .customer-account-button span {
+        display: grid;
+        width: 24px;
+        height: 24px;
+        place-items: center;
+        border-radius: 50%;
+        color: #111;
+        background: var(--gold-soft);
+      }
+
+      .customer-account-dropdown {
+        position: absolute;
+        top: calc(100% + 12px);
+        right: 0;
+        z-index: 180;
+        display: grid;
+        gap: 10px;
+        width: min(260px, calc(100vw - 32px));
+        padding: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 8px;
+        color: #fff;
+        background: rgba(14, 15, 18, 0.98);
+        box-shadow: 0 22px 52px rgba(0, 0, 0, 0.36);
+      }
+
+      .customer-account-dropdown[hidden] {
+        display: none !important;
+      }
+
+      .customer-account-dropdown div {
+        display: grid;
+        gap: 3px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .customer-account-dropdown span {
+        color: var(--gold-soft);
+        font-size: 11px;
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+
+      .customer-account-dropdown strong,
+      .customer-account-dropdown small {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .customer-account-dropdown strong {
+        color: #fff;
+        font-size: 15px;
+      }
+
+      .customer-account-dropdown small {
+        color: rgba(255, 255, 255, 0.66);
+        font-weight: 750;
+      }
+
+      .customer-account-dropdown a,
+      .customer-account-dropdown button {
+        display: grid;
+        min-height: 40px;
+        place-items: center;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 999px;
+        color: #fff;
+        background: rgba(255, 255, 255, 0.06);
+        font: 900 13px Inter, sans-serif;
+      }
+
+      .customer-account-dropdown button {
+        color: #ffd7d7;
+        background: rgba(255, 104, 104, 0.12);
+      }
+
+      .customer-account-dropdown a:hover {
+        color: #111;
+        background: var(--gold-soft);
+      }
+
+      .customer-account-dropdown button:hover {
+        color: #111;
+        background: #ffd7d7;
+      }
+
+      .customer-mobile-account {
+        display: none;
+      }
+
+      .customer-mobile-login {
+        display: none;
+      }
+
+      @media (max-width: 640px) {
+        .customer-account-menu {
+          display: none !important;
+        }
+
+        .customer-login-link {
+          display: none !important;
+        }
+
+        .customer-account-button {
+          width: 42px;
+          height: 42px;
+        }
+
+        .customer-mobile-account {
+          display: grid;
+          gap: 10px;
+          margin-top: 8px;
+          padding: 14px;
+          border: 1px solid rgba(200, 149, 45, 0.28);
+          border-radius: 8px;
+          background:
+            linear-gradient(135deg, rgba(200, 149, 45, 0.12), rgba(255, 255, 255, 0.05)),
+            rgba(255, 255, 255, 0.06);
+        }
+
+        .customer-mobile-account[hidden] {
+          display: none !important;
+        }
+
+        .customer-mobile-account div {
+          display: grid;
+          gap: 3px;
+          padding-bottom: 8px;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .customer-mobile-account span {
+          color: var(--gold-soft);
+          font-size: 11px;
+          font-weight: 900;
+          text-transform: uppercase;
+        }
+
+        .customer-mobile-account strong,
+        .customer-mobile-account small {
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+
+        .customer-mobile-account strong {
+          color: #fff;
+          font-size: 15px;
+        }
+
+        .customer-mobile-account small {
+          color: rgba(255, 255, 255, 0.66);
+          font-weight: 750;
+        }
+
+        .customer-mobile-account a,
+        .customer-mobile-account button {
+          display: grid;
+          min-height: 42px;
+          place-items: center;
+          border: 1px solid rgba(255, 255, 255, 0.12);
+          border-radius: 999px;
+          color: #fff;
+          background: rgba(255, 255, 255, 0.06);
+          font: 900 13px Inter, sans-serif;
+        }
+
+        .customer-mobile-account button {
+          color: #ffd7d7;
+          background: rgba(255, 104, 104, 0.12);
+        }
+
+        .customer-mobile-login {
+          position: relative;
+          display: flex;
+          align-items: center;
+          min-height: 52px;
+          padding: 0 16px;
+          border: 1px solid rgba(255, 222, 138, 0.46);
+          border-radius: 14px;
+          color: #111;
+          background: linear-gradient(180deg, #e6b94d, var(--gold, #c8952d));
+          box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+          font: 900 15px Inter, sans-serif;
+          opacity: 0;
+          animation: menuItemIn 0.38s ease 0.22s both;
+          transition: transform 0.24s ease, background 0.24s ease;
+        }
+
+        .customer-mobile-login[hidden] {
+          display: none !important;
+        }
+
+        .customer-mobile-login::after {
+          content: "";
+          position: absolute;
+          right: 14px;
+          width: 8px;
+          height: 8px;
+          border-top: 2px solid currentColor;
+          border-right: 2px solid currentColor;
+          transform: rotate(45deg);
+        }
+
+        .customer-mobile-login:hover {
+          transform: translate3d(8px, -3px, 0);
+          background: linear-gradient(180deg, #ffe07a, #d39d2e);
+        }
       }
 
       .food-marquee,
@@ -1013,6 +1469,188 @@
           background:
             linear-gradient(180deg, rgba(18, 20, 23, 0.98) 0%, rgba(18, 20, 23, 0.98) 56%, rgba(84, 67, 31, 0.7) 56%),
             #101215 !important;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  if (!document.querySelector("[data-sweet-mobile-menu-style]")) {
+    const style = document.createElement("style");
+    style.setAttribute("data-sweet-mobile-menu-style", "");
+    style.textContent = `
+      @keyframes menuBackdropIn {
+        from {
+          opacity: 0;
+        }
+
+        to {
+          opacity: 1;
+        }
+      }
+
+      @keyframes sweetMenuIn {
+        from {
+          opacity: 0;
+          transform: translate3d(18px, -18px, 0) scale(0.94);
+        }
+
+        to {
+          opacity: 1;
+          transform: translate3d(0, 0, 0) scale(1);
+        }
+      }
+
+      @keyframes menuItemIn {
+        from {
+          opacity: 0;
+          transform: translate3d(18px, 10px, 0);
+        }
+
+        to {
+          opacity: 1;
+          transform: translate3d(0, 0, 0);
+        }
+      }
+
+      .mobile-nav {
+        z-index: 150 !important;
+      }
+
+      .mobile-nav-backdrop {
+        background:
+          radial-gradient(circle at 74% 16%, rgba(200, 149, 45, 0.2), transparent 26%),
+          rgba(4, 5, 8, 0.72) !important;
+        backdrop-filter: blur(10px) saturate(1.08) !important;
+        animation: menuBackdropIn 0.24s ease both;
+      }
+
+      .mobile-nav-panel {
+        top: 88px !important;
+        right: clamp(14px, 5vw, 28px) !important;
+        gap: 11px !important;
+        width: min(292px, calc(100vw - 28px)) !important;
+        padding: 66px 14px 16px !important;
+        border: 1px solid rgba(255, 255, 255, 0.18) !important;
+        border-radius: 22px !important;
+        background:
+          radial-gradient(circle at 18% 0%, rgba(255, 255, 255, 0.1), transparent 28%),
+          linear-gradient(145deg, rgba(24, 27, 33, 0.98), rgba(8, 9, 11, 0.97) 58%, rgba(55, 43, 19, 0.94)) !important;
+        box-shadow:
+          0 30px 90px rgba(0, 0, 0, 0.5),
+          inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+        overflow: hidden !important;
+        transform-origin: top right;
+        animation: sweetMenuIn 0.34s cubic-bezier(0.2, 0.9, 0.2, 1.1) both;
+      }
+
+      .mobile-nav-panel::before {
+        content: "";
+        position: absolute;
+        inset: -40% -20% auto auto;
+        width: 190px;
+        height: 190px;
+        border-radius: 50%;
+        background: rgba(200, 149, 45, 0.18);
+        filter: blur(10px);
+        pointer-events: none;
+      }
+
+      .mobile-nav-close {
+        top: 15px !important;
+        right: 15px !important;
+        width: 38px !important;
+        height: 38px !important;
+        border-radius: 14px !important;
+        background: rgba(255, 255, 255, 0.08) !important;
+        transition: transform 0.24s ease, background 0.24s ease, color 0.24s ease !important;
+      }
+
+      .mobile-nav-close:hover {
+        transform: translateY(-2px) rotate(90deg) !important;
+      }
+
+      .mobile-nav-panel > a {
+        position: relative;
+        min-height: 52px !important;
+        padding: 0 16px !important;
+        border: 1px solid rgba(255, 255, 255, 0.08) !important;
+        border-radius: 14px !important;
+        color: rgba(255, 255, 255, 0.82) !important;
+        background: rgba(255, 255, 255, 0.045) !important;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        opacity: 0;
+        animation: menuItemIn 0.38s ease both;
+        transition:
+          transform 0.24s ease,
+          background 0.24s ease,
+          color 0.24s ease,
+          border-color 0.24s ease !important;
+      }
+
+      .mobile-nav-panel > a:nth-of-type(1) { animation-delay: 0.04s; }
+      .mobile-nav-panel > a:nth-of-type(2) { animation-delay: 0.08s; }
+      .mobile-nav-panel > a:nth-of-type(3) { animation-delay: 0.12s; }
+      .mobile-nav-panel > a:nth-of-type(4) { animation-delay: 0.16s; }
+      .mobile-nav-panel > a:nth-of-type(5) { animation-delay: 0.2s; }
+
+      .mobile-nav-panel > a::after {
+        content: "";
+        position: absolute;
+        right: 14px;
+        width: 8px;
+        height: 8px;
+        border-top: 2px solid currentColor;
+        border-right: 2px solid currentColor;
+        opacity: 0;
+        transform: translateX(-8px) rotate(45deg);
+        transition: opacity 0.24s ease, transform 0.24s ease;
+      }
+
+      .mobile-nav-panel > a:hover,
+      .mobile-nav-panel > a.active {
+        color: #111 !important;
+        background: linear-gradient(180deg, #e6b94d, var(--gold, #c8952d)) !important;
+        border-color: rgba(255, 222, 138, 0.72) !important;
+        transform: translate3d(8px, -3px, 0) !important;
+      }
+
+      .mobile-nav-panel > a:hover::after,
+      .mobile-nav-panel > a.active::after {
+        opacity: 1;
+        transform: translateX(0) rotate(45deg);
+      }
+
+      .customer-mobile-account {
+        border-radius: 18px !important;
+        opacity: 0;
+        animation: menuItemIn 0.38s ease 0.24s both;
+        transition: transform 0.24s ease, border-color 0.24s ease, background 0.24s ease !important;
+      }
+
+      .customer-mobile-account:hover {
+        transform: translate3d(0, -4px, 0) !important;
+        border-color: rgba(255, 222, 138, 0.48) !important;
+      }
+
+      .customer-mobile-account a,
+      .customer-mobile-account button {
+        transition: transform 0.22s ease, background 0.22s ease, color 0.22s ease !important;
+      }
+
+      .customer-mobile-account a:hover,
+      .customer-mobile-account button:hover {
+        transform: translate3d(6px, -2px, 0) !important;
+      }
+
+      body.has-floating-nav .mobile-nav-panel {
+        top: 78px !important;
+      }
+
+      @media (max-width: 640px) {
+        .mobile-nav-panel {
+          right: 10px !important;
+          width: min(292px, calc(100vw - 20px)) !important;
         }
       }
     `;

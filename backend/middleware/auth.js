@@ -1,9 +1,10 @@
 const crypto = require("crypto");
 
-const TOKEN_TTL_MS = 1000 * 60 * 60 * 12;
+const ADMIN_TOKEN_TTL_MS = 1000 * 60 * 60 * 12;
+const CUSTOMER_TOKEN_TTL_MS = 1000 * 60 * 60 * 24 * 14;
 
 function getSecret() {
-  return process.env.ADMIN_TOKEN_SECRET || "local-dev-admin-secret";
+  return process.env.AUTH_TOKEN_SECRET || process.env.ADMIN_TOKEN_SECRET || "local-dev-admin-secret";
 }
 
 function signPayload(payload) {
@@ -15,14 +16,26 @@ function signPayload(payload) {
 
 function createAdminToken(username) {
   const payload = Buffer.from(JSON.stringify({
+    role: "admin",
     username,
-    exp: Date.now() + TOKEN_TTL_MS
+    exp: Date.now() + ADMIN_TOKEN_TTL_MS
   })).toString("base64url");
   const signature = signPayload(payload);
   return `${payload}.${signature}`;
 }
 
-function verifyAdminToken(token) {
+function createCustomerToken(user) {
+  const payload = Buffer.from(JSON.stringify({
+    role: "customer",
+    id: user._id.toString(),
+    email: user.email,
+    exp: Date.now() + CUSTOMER_TOKEN_TTL_MS
+  })).toString("base64url");
+  const signature = signPayload(payload);
+  return `${payload}.${signature}`;
+}
+
+function verifyToken(token) {
   if (!token || !token.includes(".")) {
     return null;
   }
@@ -43,6 +56,16 @@ function verifyAdminToken(token) {
   }
 }
 
+function verifyAdminToken(token) {
+  const data = verifyToken(token);
+  return data?.role === "admin" ? data : null;
+}
+
+function verifyCustomerToken(token) {
+  const data = verifyToken(token);
+  return data?.role === "customer" ? data : null;
+}
+
 function requireAdmin(req, res, next) {
   const token = req.headers.authorization?.replace(/^Bearer\s+/i, "");
   const admin = verifyAdminToken(token);
@@ -55,8 +78,23 @@ function requireAdmin(req, res, next) {
   next();
 }
 
+function requireCustomer(req, res, next) {
+  const token = req.headers.authorization?.replace(/^Bearer\s+/i, "");
+  const customer = verifyCustomerToken(token);
+
+  if (!customer) {
+    return res.status(401).json({ message: "Customer login required" });
+  }
+
+  req.customer = customer;
+  next();
+}
+
 module.exports = {
   createAdminToken,
+  createCustomerToken,
   requireAdmin,
-  verifyAdminToken
+  requireCustomer,
+  verifyAdminToken,
+  verifyCustomerToken
 };

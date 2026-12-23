@@ -30,6 +30,18 @@
       "destination": "/frontend/Checkout/Checkout.html"
     },
     {
+      "source": "/login",
+      "destination": "/frontend/Auth/Login.html"
+    },
+    {
+      "source": "/register",
+      "destination": "/frontend/Auth/Register.html"
+    },
+    {
+      "source": "/account",
+      "destination": "/frontend/Account/Account.html"
+    },
+    {
       "source": "/admin",
       "destination": "/frontend/Admin/Admin.html"
     },

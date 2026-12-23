@@ -2,10 +2,17 @@ const API_BASE = window.GoldenPlateApiBase || "http://localhost:4000/api";
 const TOKEN_KEY = "goldenPlateAdminToken";
 const loginForm = document.querySelector("[data-admin-login]");
 const errorNode = document.querySelector("[data-login-error]");
+const passwordHelpButton = document.querySelector("[data-password-help]");
+const passwordHelpText = document.querySelector("[data-password-help-text]");
+
+passwordHelpButton?.addEventListener("click", () => {
+  passwordHelpText.hidden = !passwordHelpText.hidden;
+});
 
 loginForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   errorNode.hidden = true;
+  passwordHelpText.hidden = true;
 
   const formData = new FormData(loginForm);
 
@@ -14,7 +21,8 @@ loginForm.addEventListener("submit", async (event) => {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        username: formData.get("username"),
+        email: formData.get("identifier"),
+        username: formData.get("identifier"),
         password: formData.get("password")
       })
     });

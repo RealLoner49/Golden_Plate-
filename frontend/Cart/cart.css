@@ -473,12 +473,12 @@ button {
   border: 1px solid var(--line);
 }
 
-.cart-summary button {
+.cart-summary > button {
   color: #111;
   background: var(--gold);
 }
 
-.cart-summary button:disabled {
+.cart-summary > button:disabled {
   cursor: not-allowed;
   opacity: 0.45;
 }
