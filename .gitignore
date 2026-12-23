@@ -1,7 +1,8 @@
 dist/
 node_modules/
 .vercel/
-**/.env
+.env
+backend/.env
 **/.env.*
 !**/.env.example
 *.pem
